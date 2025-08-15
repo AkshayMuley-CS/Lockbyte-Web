@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockByte — Download & Demo</title>
+  <meta name="description" content="Download the LockByte desktop app (.exe), view screenshots, and visit the GitHub repository." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "system-ui", "Segoe UI", "Roboto", "Helvetica", "Arial", "sans-serif"] },
+          colors: {
+            dark: "#0b0f14",
+            panel: "#0f1620",
+            accent: "#00ADB5",
+            glow: "#00F5FF",
+            brand: "#FFD369",
+          },
+          boxShadow: {
+            glow: "0 0 20px rgba(0, 173, 181, .35)",
+            neon: "0 0 30px rgba(0, 245, 255, .45)",
+          },
+          backgroundImage: {
+            grid: "radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px)",
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { height: 100%; background: #0b0f14; }
+    .glass { backdrop-filter: blur(14px); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); }
+    /* Animated gradient aura */
+    .aura { position: absolute; inset: -20% -10%; background: conic-gradient(from 180deg at 50% 50%, rgba(0,173,181,.25), rgba(255,211,105,.15), rgba(0,245,255,.2), rgba(0,173,181,.25)); filter: blur(80px); animation: spin 30s linear infinite; opacity: .6; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    /* Button hover lift */
+    .lift { transition: transform .2s ease, box-shadow .2s ease; }
+    .lift:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 173, 181, .25); }
+    /* Fancy underline */
+    .underline-fx { background: linear-gradient(currentColor, currentColor) bottom left / 0 2px no-repeat; transition: background-size .35s ease; }
+    .underline-fx:hover { background-size: 100% 2px; }
+    /* Screenshot shimmer */
+    .shimmer { position: relative; overflow: hidden; }
+    .shimmer::after { content: ""; position: absolute; inset: -40% -60%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.12), transparent); transform: translateX(-100%); animation: sweep 5s infinite; }
+    @keyframes sweep { 0% { transform: translateX(-100%); } 50% { transform: translateX(0%); } 100% { transform: translateX(100%); } }
+    /* Modal */
+    dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(2px); }
+  </style>
+</head>
+<body class="text-slate-100 font-sans selection:bg-accent/30 selection:text-white">
+  <!-- Background canvas particles -->
+  <canvas id="stars" class="fixed inset-0 -z-10 opacity-40"></canvas>
+  <div class="aura -z-10"></div>
+
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-dark/40 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-neon">
+          <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z" stroke="#00ADB5" stroke-width="1.5" fill="rgba(0,173,181,.12)"/>
+          <path d="M8 12h8M12 8v8" stroke="#FFD369" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span class="text-lg font-semibold tracking-tight">LockByte</span>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a id="githubLink" href="https://github.com/AkshayMuley-CS/Lockbyte" target="_blank" rel="noopener" class="lift inline-flex items-center gap-2 px-3 py-1.5 rounded-xl glass text-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 0 12.6c0 5.3 3.4 9.9 8.1 11.5.6.1.8-.3.8-.6v-2c-3.3.8-4-1.6-4-1.6-.6-1.5-1.4-1.9-1.4-1.9-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.4 0 0 1-.3 3.4 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.6 1.8.2 3.1.1 3.4.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.7-5.5 6 .4.3.8 1 .8 2v3c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.6 12 12 0 0 0 12 .5z"/></svg>
+          <span class="underline-fx">GitHub Repo</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight"><span class="text-accent">LockByte</span> - slick, simple, <span class="text-brand">secure*</span></h1>
+        <p class="text-white/70 text-lg max-w-prose">A sleek desktop utility to quickly encrypt or decrypt messages using a classic Caesar shift. Built with Python & Tkinter. Download the Windows executable or explore the source on GitHub.</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <!-- NOTE: This will be replaced at runtime with a GitHub Releases URL or via ?repo= & ?file= params -->
+          <a id="downloadBtn" href="#" class="lift inline-flex items-center gap-3 bg-accent text-dark font-semibold px-5 py-3 rounded-2xl shadow-glow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>Download LockByte</span>
+          </a>
+          <a href="#gallery" class="lift inline-flex items-center gap-3 glass px-5 py-3 rounded-2xl">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2" ry="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span>View Screenshots</span>
+          </a>
+        </div>
+        <div class="text-xs text-white/50">*Security note: LockByte is intended for learning/demo purposes only.</div>
+      </div>
+
+      <!-- Hero Card Preview + WORKING DEMO -->
+      <div class="glass rounded-3xl p-6 md:p-8 shadow-neon border border-white/10" data-animate>
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-sm text-white/70">Mode</div>
+          <div class="flex gap-2" role="tablist" aria-label="Mode selector">
+            <button id="modeEnc" class="px-3 py-1 rounded-full bg-white/10 text-xs aria-selected:bg-white/20" aria-selected="true" aria-controls="demoArea">Encrypt</button>
+            <button id="modeDec" class="px-3 py-1 rounded-full bg-white/5 text-xs aria-selected:bg-white/20" aria-selected="false" aria-controls="demoArea">Decrypt</button>
+          </div>
+        </div>
+        <div id="demoArea" class="grid gap-3">
+          <input id="shiftVal" type="number" min="0" max="1000" placeholder="Shift value (e.g., 3)" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-accent/60" />
+          <textarea id="demoInput" placeholder="Type your message here..." rows="4" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-accent/60"></textarea>
+          <div class="grid gap-2">
+            <button id="processBtn" class="lift inline-flex justify-center items-center gap-2 bg-brand text-black font-semibold px-4 py-3 rounded-xl">Process
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+            <textarea id="demoOutput" placeholder="Output appears here" rows="3" readonly class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white/80"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshot Gallery -->
+  <section id="gallery" class="relative py-12 md:py-20 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <h2 class="text-2xl md:text-4xl font-bold">Screenshot Gallery</h2>
+        <div class="text-sm text-white/60">Click to enlarge</div>
+      </div>
+
+      <div class="glass rounded-3xl p-4 md:p-6 border border-white/10">
+        <div class="relative overflow-hidden rounded-2xl">
+          <div id="carouselTrack" class="flex transition-transform duration-500 will-change-transform">
+            <!-- Slides (use your own images by replacing data URLs) -->
+            <img class="w-full h-[360px] md:h-[480px] object-cover flex-shrink-0 shimmer cursor-pointer" alt="Screenshot 1" src="data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' x2='1'%3E%3Cstop stop-color='%2300ADB5'/%3E%3Cstop offset='1' stop-color='%23FFD369'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%230b0f14'/%3E%3Crect rx='20' x='60' y='60' width='1160' height='600' fill='url(%23g1)' opacity='.25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter' font-size='36'%3EError!%3C/text%3E%3C/svg%3E" />
+            <img class="w-full h-[360px] md:h-[480px] object-cover flex-shrink-0 shimmer cursor-pointer" alt="Screenshot 2" src="data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' x2='1'%3E%3Cstop stop-color='%23FFD369'/%3E%3Cstop offset='1' stop-color='%2300F5FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%230b0f14'/%3E%3Crect rx='20' x='60' y='60' width='1160' height='600' fill='url(%23g2)' opacity='.25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter' font-size='36'%3EError!%3C/text%3E%3C/svg%3E" />
+            <img class="w-full h-[360px] md:h-[480px] object-cover flex-shrink-0 shimmer cursor-pointer" alt="Screenshot 3" src="data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='720'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='0' x2='1'%3E%3Cstop stop-color='%2300F5FF'/%3E%3Cstop offset='1' stop-color='%2300ADB5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%230b0f14'/%3E%3Crect rx='20' x='60' y='60' width='1160' height='600' fill='url(%23g3)' opacity='.25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter' font-size='36'%3EError!%3C/text%3E%3C/svg%3E" />
+          </div>
+          <!-- Controls -->
+          <button id="prev" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 p-2 rounded-xl" aria-label="Previous screenshot">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="next" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 p-2 rounded-xl" aria-label="Next screenshot">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="flex justify-center gap-2 mt-4" id="dots" aria-label="Slide indicators"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-2xl p-6 border border-white/10" data-animate>
+        <h3 class="text-xl font-semibold mb-2">One-Click Encrypt/Decrypt</h3>
+        <p class="text-white/70">Pick a shift, paste your text, and process. Minimal, fast, and distraction‑free UI.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 border border-white/10" data-animate>
+        <h3 class="text-xl font-semibold mb-2">Lightweight .exe</h3>
+        <p class="text-white/70">Packaged with PyInstaller for easy sharing. No Python install needed on Windows.</p>
+      </div>
+      <div class="glass rounded-2xl p-6 border border-white/10" data-animate>
+        <h3 class="text-xl font-semibold mb-2">Open Source</h3>
+        <p class="text-white/70">Review the code, suggest features, and file issues on GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-white/60 text-sm">© <span id="year"></span> LockByte • Built by <span class="text-brand">Akshay Muley</span>.</div>
+      <div class="flex items-center gap-3">
+        <a id="footerGit" href="https://github.com/AkshayMuley-CS/Lockbyte" target="_blank" rel="noopener" class="lift inline-flex items-center gap-2 text-white/80 hover:text-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A12 12 0 0 0 0 12.6c0 5.3 3.4 9.9 8.1 11.5.6.1.8-.3.8-.6v-2c-3.3.8-4-1.6-4-1.6-.6-1.5-1.4-1.9-1.4-1.9-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.2 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-6 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.4 0 0 1-.3 3.4 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.6 1.8.2 3.1.1 3.4.8.9 1.2 2 1.2 3.3 0 4.7-2.8 5.7-5.5 6 .4.3.8 1 .8 2v3c0 .3.2.7.8.6A12.1 12.1 0 0 0 24 12.6 12 12 0 0 0 12 .5z"/></svg>
+          <span class="underline-fx">Star on GitHub</span>
+        </a>
+        <a href="#" class="lift inline-flex items-center gap-2 text-white/80 hover:text-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M3 6h18"/><path d="M3 18h18"/></svg>
+          <span class="underline-fx">Changelog</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for enlarged screenshots -->
+  <dialog id="shotModal" class="rounded-2xl p-0 bg-panel/95 text-white border border-white/10 shadow-neon w-[min(96vw,1000px)]">
+    <div class="flex items-center justify-between p-3 border-b border-white/10">
+      <span class="text-sm text-white/70">Screenshot Preview</span>
+      <button id="closeModal" class="lift px-2 py-1 rounded-lg bg-white/10">Close</button>
+    </div>
+    <div class="p-2">
+      <img id="modalImg" alt="Preview" class="w-full max-h-[80vh] object-contain" />
+    </div>
+  </dialog>
+
+  <script>
+    // ---------- CONFIG (edit these or use URL params) ----------
+    const DEFAULT_REPO = 'AkshayMuley-CS/Lockbyte'; // your GitHub repo "user/repo"
+    const DEFAULT_ASSET = 'LockByte.exe';            // file name attached in Releases
+
+    // ---------- UTIL ----------
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Particles background
+    const cvs = $('#stars');
+    const c = cvs.getContext('2d');
+    let W, H, points = [];
+    function resize() { W = cvs.width = innerWidth; H = cvs.height = innerHeight; points = Array.from({ length: Math.min(120, Math.floor(W*H/18000)) }, () => ({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4, r: Math.random()*1.6+0.4 })); }
+    addEventListener('resize', resize); resize();
+    (function draw(){ requestAnimationFrame(draw); c.clearRect(0,0,W,H); c.fillStyle='rgba(255,255,255,.7)'; points.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; c.beginPath(); c.arc(p.x,p.y,p.r,0,Math.PI*2); c.fill(); }); c.strokeStyle='rgba(0,173,181,.15)'; for(let i=0;i<points.length;i++){ for(let j=i+1;j<points.length;j++){ const dx=points[i].x-points[j].x, dy=points[i].y-points[j].y; const d=dx*dx+dy*dy; if(d<2600){ c.globalAlpha = 1 - d/2600; c.beginPath(); c.moveTo(points[i].x, points[i].y); c.lineTo(points[j].x, points[j].y); c.stroke(); c.globalAlpha = 1; } } }
+    })();
+
+    // Animate on scroll
+    const els = document.querySelectorAll('[data-animate]');
+    const io = new IntersectionObserver((entries)=>{
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.animate([{ opacity: 0, transform: 'translateY(12px)' },{ opacity: 1, transform: 'translateY(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: .2 });
+    els.forEach(el=>io.observe(el));
+
+    // Carousel
+    const track = $('#carouselTrack');
+    const slides = Array.from(track.children);
+    const dotsWrap = $('#dots');
+    let idx = 0, timer;
+    const DOT_ACTIVE = 'bg-accent';
+
+    function buildDots(){ slides.forEach((_,i)=>{ const b=document.createElement('button'); b.className='w-2.5 h-2.5 rounded-full bg-white/20'; b.addEventListener('click',()=>go(i)); dotsWrap.appendChild(b); }); updateDots(); }
+    function updateDots(){ dotsWrap.querySelectorAll('button').forEach((d,i)=>{ d.classList.toggle(DOT_ACTIVE, i===idx); d.style.width = i===idx ? '14px' : '10px'; d.style.height = d.style.width; }); }
+    function go(i){ idx = (i+slides.length)%slides.length; track.style.transform = `translateX(${-idx*100}%)`; updateDots(); reset(); }
+    function next(){ go(idx+1); }
+    function prev(){ go(idx-1); }
+    function reset(){ clearInterval(timer); timer = setInterval(next, 4000); }
+    buildDots(); reset();
+    $('#next').addEventListener('click', next);
+    $('#prev').addEventListener('click', prev);
+
+    // Modal enlarge
+    const modal = $('#shotModal');
+    const modalImg = $('#modalImg');
+    slides.forEach(img=> img.addEventListener('click', ()=>{ modalImg.src = img.src; modal.showModal(); }));
+    $('#closeModal').addEventListener('click', ()=> modal.close());
+
+    // ---------- WORKING CAESAR DEMO ----------
+    let encryptMode = true; // true=Encrypt, false=Decrypt
+    const modeEnc = $('#modeEnc');
+    const modeDec = $('#modeDec');
+    const shiftEl = $('#shiftVal');
+    const inputEl = $('#demoInput');
+    const outputEl = $('#demoOutput');
+
+    function setMode(enc){
+      encryptMode = enc;
+      modeEnc.setAttribute('aria-selected', enc);
+      modeDec.setAttribute('aria-selected', !enc);
+      modeEnc.classList.toggle('bg-white/10', enc);
+      modeEnc.classList.toggle('bg-white/5', !enc);
+      modeDec.classList.toggle('bg-white/10', !enc);
+      modeDec.classList.toggle('bg-white/5', enc);
+    }
+    modeEnc.addEventListener('click', ()=> setMode(true));
+    modeDec.addEventListener('click', ()=> setMode(false));
+
+    function caesar(str, shift){
+      shift = ((shift % 26) + 26) % 26; // normalize
+      const A=65, Z=90, a=97, z=122;
+      let out = '';
+      for (let i=0;i<str.length;i++){
+        const ch = str.charCodeAt(i);
+        if (ch>=A && ch<=Z){
+          const base=A; out += String.fromCharCode(((ch-base + shift)%26)+base);
+        } else if (ch>=a && ch<=z){
+          const base=a; out += String.fromCharCode(((ch-base + shift)%26)+base);
+        } else {
+          out += str[i];
+        }
+      }
+      return out;
+    }
+
+    $('#processBtn').addEventListener('click', ()=>{
+      const shift = parseInt(shiftEl.value||'0',10);
+      if (Number.isNaN(shift)) { outputEl.value = 'Enter a valid integer shift'; return; }
+      const txt = inputEl.value||'';
+      const s = encryptMode ? shift : (26 - (shift%26));
+      outputEl.value = caesar(txt, s);
+    });
+
+    // ---------- DOWNLOAD BUTTON: point to GitHub Releases (works on GitHub Pages, Vercel, etc.) ----------
+    function applyLinks(repo, asset){
+      const releaseUrl = `https://github.com/${repo}/releases/latest/download/${asset}`;
+      const repoUrl = `https://github.com/${repo}`;
+      $('#downloadBtn').href = releaseUrl;
+      $('#githubLink').href = repoUrl;
+      $('#footerGit').href = repoUrl;
+    }
+
+    // Use URL params if provided (?repo=USER/REPO&file=YourExeName.exe)
+    const params = new URLSearchParams(location.search);
+    const paramRepo = params.get('repo');
+    const paramFile = params.get('file');
+    applyLinks(paramRepo || DEFAULT_REPO, paramFile || DEFAULT_ASSET);
+  </script>
+</body>
+</html>
